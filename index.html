@@ -326,22 +326,23 @@
       alert('تم تحديث أسعار الصرف بنجاح');
     }
 
-    function exportCSV() {
-    let csv = النوع,التاريخ,الشاحنة,التفاصيل,المبلغ,العملة,المعادل ج.م\n; 
-';
-      state.trips.forEach(t => csv += `رحلة,${t.date},${t.truck},${t.dest} - ${t.cargo},${t.rev},${t.cur},${toEGP(t.rev,t.cur).toFixed(2)}
-`);
-      state.expenses.forEach(x => csv += `مصروف (${x.scope}),${x.date},${x.truck},${x.item},${x.amt},${x.cur},${toEGP(x.amt,x.cur).toFixed(2)}
-`);
-      state.fuel.forEach(f => csv += `وقود,${f.date},${f.truck},${f.liters} لتر / ${f.km} كم,${f.cost},EGP,${f.cost.toFixed(2)}
-`);
-      const blob = new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8;' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'green_amazon_report.csv';
-      a.click();
-    }
-
+   function exportCSV() {
+  let csv = 'النوع,التاريخ,الشاحنة,التفاصيل,المبلغ,العملة,المعادل ج.م\n';
+  state.trips.forEach(t => {
+    csv += رحلة,${t.date},${t.truck},"${t.dest} - ${t.cargo}",${t.rev},${t.cur},${toEGP(t.rev, t.cur)}\n;
+  });
+  state.expenses.forEach(x => {
+    csv += مصروف (${x.scope}),${x.date},${x.truck},"${x.item}",${x.amt},${x.cur},${toEGP(x.amt, x.cur)}\n;
+  });
+  state.fuel.forEach(f => {
+    csv += وقود,${f.date},${f.truck},"${f.liters} لتر / ${f.km} كم",${f.cost},EGP,${f.cost}\n;
+  });
+  const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'green_amazon_report.csv';
+  a.click();
+}
     function render() {
       const opts = state.trucks.map(t => `<option value="${t.plate}">${t.plate} (${t.driver})</option>`).join('');
       ['tr-truck', 'ex-truck', 'fl-truck'].forEach(id => {
