@@ -327,7 +327,7 @@
     }
 
     function exportCSV() {
-      let csv = 'النوع,التاريخ,الشاحنة,التفاصيل,المبلغ,العملة,المعادل ج.م
+    let csv = النوع,التاريخ,الشاحنة,التفاصيل,المبلغ,العملة,المعادل ج.م\n; 
 ';
       state.trips.forEach(t => csv += `رحلة,${t.date},${t.truck},${t.dest} - ${t.cargo},${t.rev},${t.cur},${toEGP(t.rev,t.cur).toFixed(2)}
 `);
